@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff2ff">
+  <meta name="description" content="A data science study of browsing depth, purchase rates, and prediction across 12,124 online shopping sessions.">
+  <title>How shoppers browse and buy | Online Shopping Study</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#content">Online Shopping Study</a>
+      <nav aria-label="Sections">
+        <a href="#patterns">Patterns</a>
+        <a href="#models">Regression</a>
+        <a href="#prediction">Prediction</a>
+        <a href="#methods">Methods</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow hero-kicker">MGMT 6100</p>
+          <h1 id="hero-title">How shoppers<br class="hero-break"> browse and buy</h1>
+          <p class="hero-intro">Do new and returning visitors shop differently? We looked at how often they bought, how many product pages they viewed, and how well we could predict those page counts.</p>
+          <a href="#patterns" class="hero-link">Explore the results</a>
+        </div>
+        <figure class="sample">
+          <figcaption>Sessions in the analysis</figcaption>
+          <div class="sample-total"><strong>12,124</strong><span>Total sessions</span></div>
+          <div class="sample-bar" aria-hidden="true"></div>
+          <dl class="sample-legend">
+            <div><dt><span class="dot dot-new" aria-hidden="true"></span>New visitors</dt><dd>1,693</dd></div>
+            <div><dt><span class="dot dot-returning" aria-hidden="true"></span>Returning visitors</dt><dd>10,431</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="patterns" aria-labelledby="patterns-title">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Visitor patterns</p>
+          <h2 id="patterns-title">Browsing and buying tell different stories</h2>
+          <p>Returning visitors looked at more product pages per session. New visitors were more likely to buy during their visit.</p>
+          <p>Returning visitors still accounted for <strong>77.7% of purchases</strong> in the two-group sample, because they made up a much larger share of visits.</p>
+        </div>
+        <figure class="chart-panel comparison">
+          <figcaption id="comparison-title">Share of sessions ending in a purchase</figcaption>
+          <div class="segmented" role="group" aria-label="Choose a visitor comparison">
+            <button type="button" data-metric="purchase" aria-pressed="true">Purchase rate</button>
+            <button type="button" data-metric="pages" aria-pressed="false">Pages viewed</button>
+          </div>
+          <div class="bar-group" aria-hidden="true">
+            <div class="bar-entry">
+              <div class="bar-label"><span>New visitors</span><strong id="new-value">24.93%</strong></div>
+              <div class="track"><span class="fill new-fill" id="new-bar" style="--value:83.1%"></span></div>
+            </div>
+            <div class="bar-entry">
+              <div class="bar-label"><span>Returning visitors</span><strong id="returning-value">14.09%</strong></div>
+              <div class="track"><span class="fill" id="returning-bar" style="--value:47.0%"></span></div>
+            </div>
+            <div class="scale"><span>0</span><span id="scale-max">30%</span></div>
+          </div>
+          <p class="sr-only" id="comparison-values" aria-live="polite">New visitors 24.93 percent. Returning visitors 14.09 percent.</p>
+          <p id="comparison-note" class="chart-note">New visitors had a 10.83 percentage point higher purchase rate. The 95% confidence interval was 8.67–13.00 points (two-proportion test, p &lt; .001).</p>
+          <noscript><p class="chart-note">Returning visitors viewed 34.46 product pages on average. New visitors viewed 18.06.</p></noscript>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section regression-band" id="models" aria-labelledby="models-title">
+      <div class="wrap">
+        <div class="split model-heading">
+          <div>
+            <p class="eyebrow">Regression</p>
+            <h2 id="models-title">The browsing gap held after adjustment</h2>
+          </div>
+          <p>We compared new and returning visitors at the same month, weekend status, special-day score, and traffic source. The model used <code>ln(1 + product pages)</code> to reduce skew and keep sessions with zero product pages.</p>
+        </div>
+        <div class="split model-layout">
+          <article class="result" aria-label="Primary regression result">
+            <span class="result-label">M3 · Primary model</span>
+            <span class="result-number">+58.2%</span>
+            <p>Higher fitted geometric mean of <strong>pages plus one</strong> for returning visitors with timing and traffic held fixed.</p>
+            <span class="interval">95% confidence interval: 50.3%–66.5%</span>
+          </article>
+          <figure class="model-figure">
+            <figcaption>How the estimated gap changed</figcaption>
+            <ol class="model-steps">
+              <li><span class="model-id">M1</span><span>Visitor type only</span><strong>+44.6%</strong></li>
+              <li><span class="model-id">M2</span><span>Add month, weekend, and special-day score</span><strong>+50.7%</strong></li>
+              <li><span class="model-id">M3</span><span>Add traffic source</span><strong>+58.2%</strong></li>
+            </ol>
+            <p class="chart-note">All three estimates use the same fitted geometric mean scale.</p>
+          </figure>
+        </div>
+        <details class="detail">
+          <summary>What changed when we added bounce information?</summary>
+          <div class="detail-body">
+            <p>M5 added the recorded bounce rate and its square. The estimated visitor difference rose to <strong>73.0%</strong> (95% confidence interval 64.9%–81.6%). The two estimates answer different questions because M5 also holds bounce information fixed.</p>
+            <p>Adding timing and traffic to a reduced model with visitor type and both bounce terms raised adjusted R² from <strong>0.2339 to 0.2838</strong>. This comparison measures fit on the analysis sample.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section wrap" id="prediction" aria-labelledby="prediction-title">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Prediction</p>
+          <h2 id="prediction-title">Bounce data lowered average error</h2>
+          <p>We trained and tuned the models on <strong>9,699 sessions</strong> and evaluated them on <strong>2,425 held-out sessions</strong>. The models were fitted on the log scale. We converted predictions back to page counts for the comparison shown here.</p>
+          <p>Ordinary regression, ridge, LASSO, and elastic net with the M5 predictors all rounded to <strong>23.42 pages</strong> of mean absolute error. The three regularized methods gave little improvement.</p>
+        </div>
+        <figure class="chart-panel">
+          <figcaption>Average prediction error in pages</figcaption>
+          <p class="minor">Lower is better · Same test sessions for every row</p>
+          <div class="bar-group">
+            <div class="bar-entry">
+              <div class="bar-label"><span>Guess the training average</span><strong>26.42</strong></div>
+              <div class="track" aria-hidden="true"><span class="fill baseline-fill" style="--value:88.1%"></span></div>
+            </div>
+            <div class="bar-entry">
+              <div class="bar-label"><span>M3 · Without bounce terms</span><strong>24.89</strong></div>
+              <div class="track" aria-hidden="true"><span class="fill model-fill" style="--value:83.0%"></span></div>
+            </div>
+            <div class="bar-entry">
+              <div class="bar-label"><span>M5 · With bounce terms</span><strong>23.42</strong></div>
+              <div class="track" aria-hidden="true"><span class="fill" style="--value:78.1%"></span></div>
+            </div>
+            <div class="scale" aria-hidden="true"><span>0</span><span>30 pages</span></div>
+          </div>
+          <p class="chart-note">M5 uses a metric tied to the pages a shopper visited. The result applies when that information is available.</p>
+        </figure>
+      </div>
+      <details class="detail">
+        <summary>What did test R² show?</summary>
+        <div class="detail-body">
+          <p>Test R² compares squared prediction error with using the test-set average of the outcome. On the log scale, the scores were <strong>0.066 for M3</strong> and <strong>0.250 for M5</strong>, or 6.6% and 25.0% less squared error than that reference, respectively. M5’s test R² on actual page counts was 0.099.</p>
+          <p>Using each visitor group’s own test average as a reference, M5’s log-scale R² was 0.031 for new visitors and 0.265 for returning visitors.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="section methods-band" id="methods" aria-labelledby="methods-title">
+      <div class="wrap">
+        <p class="eyebrow">Methods and scope</p>
+        <h2 id="methods-title">What the data can tell us</h2>
+        <div class="method-grid">
+          <article>
+            <h3>How we prepared the data</h3>
+            <p>One row represents a session on <span class="domain">columbia.com.tr</span>. The public dataset contains 12,330 sessions. Removing 125 exact repeated rows left 12,205. We excluded 81 sessions labeled Other to compare new and returning visitors.</p>
+          </article>
+          <article>
+            <h3>Where the results apply</h3>
+            <p>The data cover one retailer across ten observed months. The analysis measures associations. A randomized test could evaluate whether clearer categories, better search, or new filters help shoppers find relevant products.</p>
+          </article>
+        </div>
+        <details class="detail">
+          <summary>Outcome transformation and regression diagnostics</summary>
+          <div class="detail-body">
+            <div class="distribution-grid">
+              <figure>
+                <img src="assets/page-count-distribution.png" width="1260" height="720" loading="lazy" alt="Raw product page counts have a long right tail for new and returning visitors.">
+                <figcaption>Raw product-page counts</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/log-count-distribution.png" width="1260" height="720" loading="lazy" alt="The transformed page counts have a much less skewed distribution.">
+                <figcaption>Log-transformed counts</figcaption>
+              </figure>
+            </div>
+            <p>The transformation retained 38 zero-page sessions. The M5 residual plot still showed unequal variance. We used HC3 robust standard errors for confidence intervals and tests, and also checked variance inflation and sensitivity to influential observations.</p>
+            <figure class="diagnostics">
+              <img src="assets/residual-diagnostics.png" width="1820" height="780" loading="lazy" alt="M5 residual spread changes across fitted values. The normal Q–Q plot follows the line in the middle with some departures in the tails.">
+              <figcaption>M5 residual spread and normal Q–Q plot</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="detail">
+          <summary>Sources</summary>
+          <div class="detail-body">
+            <ul class="source-list">
+              <li><a href="https://doi.org/10.24432/C5F88Q">UCI Online Shoppers Purchasing Intention Dataset</a> · Public data and variable definitions · CC BY 4.0</li>
+              <li><a href="https://doi.org/10.1007/s00521-018-3523-0">Sakar et al. · Online shopping behavior and purchasing intention</a> · Original study and data provenance</li>
+              <li><a href="https://www.jstatsoft.org/article/view/v033i01">Friedman, Hastie, and Tibshirani · Regularization paths</a> · Ridge, LASSO, and elastic net methods</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Online Shopping Study</span>
+      <a href="#content">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
